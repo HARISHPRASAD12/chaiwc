@@ -8,7 +8,7 @@ function App() {
   const [jokes, setjokes] = useState([])
 
   useEffect(() => {
-    axios.get('http://localhost:3001/jokes')
+    axios.get('api/jokes')
       .then((response) => {
         setjokes(response.data)
       })
@@ -23,12 +23,12 @@ function App() {
       <p>JOKES: {jokes.length}</p>
 
       {
-        jokes.map((jokes, index) => {
+        jokes.map((jokes, index) => (
           <div key={jokes.id}>
             <h3>{jokes.title}</h3>
             <p>{jokes.content}</p>
           </div>
-        })
+        ))
       }
     </>
   )

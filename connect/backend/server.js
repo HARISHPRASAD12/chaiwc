@@ -2,11 +2,9 @@ import express from 'express';
 
 const app = express();
 
-// app.get('/', (req, res) => {
-//     res.send('server is ready');
-// });
 
-app.get('/jokes', (req, res) => {
+
+app.get('/api/jokes', (req, res) => {
 
     const Jokes = [
         {
@@ -54,8 +52,7 @@ app.get('/jokes', (req, res) => {
             title: 'a nineth jokes',
             content: 'this a 9 jokes'
         },
-    ]
-
+    ];
     res.send(Jokes);
 
 });
